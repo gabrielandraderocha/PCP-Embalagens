@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PCP Embalagens — Painel de Consulta</title>
+  <script>
+    window.__pcpFalhas = [];
+    addEventListener(
+      'error',
+      function (e) {
+        var t = e.target;
+        if (t && (t.src || t.href)) __pcpFalhas.push((t.src || t.href).split('/').slice(-2).join('/'));
+        else __pcpFalhas.push('Erro de JavaScript: ' + e.message);
+      },
+      true
+    );
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="top">
+    <button id="menuBtn" class="ghost" aria-label="Abrir menu">☰</button>
+    <div class="brand">
+      <span class="flute" aria-hidden="true"></span><b>PCP Embalagens</b
+      ><small>Painel de Consulta · acesso local</small>
+    </div>
+    <div id="who"></div>
+  </header>
+  <div class="shell">
+    <nav id="nav" aria-label="Módulos"></nav>
+    <main id="view"></main>
+  </div>
+  <dialog id="dlg"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- SheetJS: local (vendor/) com fallback para CDN. Veja README. -->
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script>
+    window.XLSX ||
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>');
+  </script>
+
+  <script src="js/core/util.js"></script>
+  <script src="js/core/schema.js"></script>
+  <script src="js/core/rules.js"></script>
+  <script src="js/core/relacao.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/servidor.js"></script>
+  <script src="js/services/history.js"></script>
+  <script src="js/services/repository.js"></script>
+  <script src="js/services/machine-actions.js"></script>
+  <script src="js/services/migrations.js"></script>
+  <script src="js/services/excel.js"></script>
+  <script src="js/data/seed.js"></script>
+  <script src="js/services/painel.js"></script>
+  <script src="js/services/indicadores.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/modules/machines.js"></script>
+  <script src="js/modules/orders.js"></script>
+  <script src="js/modules/ao-vivo.js"></script>
+  <script src="js/modules/indicadores.js"></script>
+  <script src="js/modules/import.js"></script>
+  <script src="js/modules/export.js"></script>
+  <script src="js/modules/history.js"></script>
+  <script src="js/modules/system.js"></script>
+  <script>
+    window.PCP_PAINEL_SOMENTE_LEITURA = true;
+  </script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      if (window.PCP && window.PCP.app) return;
+      var f = (window.__pcpFalhas || []).filter(function (x) {
+        return x.indexOf('xlsx') < 0;
+      });
+      var h =
+        '<div style="margin:16px;padding:14px;border:2px solid #c62f2f;background:#fdecec;color:#5c1414;font:15px/1.5 sans-serif">' +
+        '<b>O PCP não conseguiu iniciar.</b><br>' +
+        (f.length ? 'Não carregaram: <code>' + f.join(', ') + '</code><br>' : '') +
+        '<br><b>Causa mais comum:</b> o <code>index.html</code> foi aberto de dentro do ZIP, ou copiado sozinho. Ele precisa estar na pasta completa, junto de <code>css/</code> e <code>js/</code>.<br>' +
+        '<b>Como resolver:</b> extraia o ZIP inteiro (“Extrair tudo”), abra a pasta <code>app</code> e abra o <code>index.html</code> que está dentro dela, no Chrome, Edge ou Firefox.</div>';
+      var v = document.getElementById('view');
+      if (v) v.innerHTML = h;
+    })();
+  </script>
+</body>
+
+</html>

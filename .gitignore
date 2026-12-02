@@ -1,0 +1,14 @@
+# Dados de uso real: nunca vão para o repositório
+dados/
+backups/
+entrada-mdmbox/
+servidor/mdmbox.json
+
+# Sistema operacional e ferramentas
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

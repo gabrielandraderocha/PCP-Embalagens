@@ -1,0 +1,3 @@
+Coloque aqui o arquivo xlsx.full.min.js (SheetJS) para o sistema funcionar sem internet.
+Download: https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js  (salvar como xlsx.full.min.js)
+Sem este arquivo, o index.html tenta carregar a mesma biblioteca da internet (cdnjs).
